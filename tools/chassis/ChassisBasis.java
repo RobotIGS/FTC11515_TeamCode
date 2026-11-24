@@ -4,6 +4,7 @@ import android.annotation.SuppressLint;
 
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.IMU;
 
@@ -20,12 +21,12 @@ public abstract class ChassisBasis implements Chassis {
             "front_left_motor", "front_right_motor", "back_left_motor", "back_right_motor"
     };
     // Drehrichtungen so wählen, dass positive Geschwindigkeit das Rad VORWÄRTS dreht
-    // (prüfen mit dem OpMode "TestZuordnungMotoren")
+    // Prüfen mit dem OpMode "TestZuordnungMotoren"
     public static final DcMotorEx.Direction[] RAD_MOTOR_RICHTUNGEN = {
-            DcMotorEx.Direction.REVERSE, // FL
-            DcMotorEx.Direction.FORWARD, // FR
-            DcMotorEx.Direction.FORWARD, // BL
-            DcMotorEx.Direction.REVERSE  // BR
+            DcMotorEx.Direction.FORWARD, // FL
+            DcMotorEx.Direction.REVERSE, // FR
+            DcMotorEx.Direction.REVERSE, // BL
+            DcMotorEx.Direction.FORWARD  // BR
     };
 
     protected final RevHubOrientationOnRobot hubAusrichtung;
